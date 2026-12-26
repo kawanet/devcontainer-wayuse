@@ -2,6 +2,7 @@
   "name": "devcontainer-wayuse",
   "description": "",
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@wayuse/build": "^0.7.0",
     "ts-refine": "^0.6.4",
     "wayuse": "^0.7.0"
