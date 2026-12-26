@@ -1,0 +1,17 @@
+{
+  "name": "devcontainer-wayuse",
+  "description": "",
+  "devDependencies": {
+    "@wayuse/build": "^0.7.0",
+    "ts-refine": "^0.6.4",
+    "wayuse": "^0.7.0"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "build": "npx wayuse build",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "ts-refine": "npx ts-refine imports && npx ts-refine format"
+  },
+  "type": "module"
+}
