@@ -3,14 +3,15 @@
   "description": "",
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@wayuse/build": "^0.7.0",
+    "@wayuse/build": "^0.8.0",
     "ts-refine": "^0.6.4",
-    "wayuse": "^0.7.0"
+    "wayuse": "^0.8.0"
   },
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "build": "npx wayuse build",
+    "ncu": "npx npm-check-updates",
     "test": "echo \"Error: no test specified\" && exit 1",
     "ts-refine": "npx ts-refine imports && npx ts-refine format"
   },

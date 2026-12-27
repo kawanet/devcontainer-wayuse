@@ -1,6 +1,19 @@
 import {defineConfig} from "@wayuse/build"
-import * as fs from "fs"
 import pkg from "./package.json" with {type: "json"}
+
+const initializeCommand = `
+docker run --rm --user "$(id -u):$(id -g)" -v "\${localWorkspaceFolder}:/w" -w /w \
+    -e HOME="/tmp" \
+    node:26-trixie \
+    sh -c "SKIP_CLEAN=YES npm install && npx wayuse build"
+`.trim()
+
+const postCreateCommand = `
+    mkdir -p ~/.ssh && chmod 700 ~/.ssh && \
+    [ -n "$SSH_AUTHORIZED_KEYS" ] && \
+    echo "$SSH_AUTHORIZED_KEYS" > ~/.ssh/authorized_keys && \
+    chmod 644 ~/.ssh/authorized_keys
+`.trim()
 
 export default defineConfig({
     output: {
@@ -104,7 +117,8 @@ export default defineConfig({
         },
     },
     devcontainer: {
-        initializeCommand: fs.readFileSync("initializeCommand.sh", "utf-8").replace(/(^(#.*)?|\\)\n/mg, ""),
+        initializeCommand,
+        postCreateCommand,
         containerEnv: {
             WAYUSE_JWT_PUBLIC_KEY: "${localEnv:WAYUSE_JWT_PUBLIC_KEY}",
         },
