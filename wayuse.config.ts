@@ -1,19 +1,14 @@
 import {defineConfig} from "@wayuse/build"
 import pkg from "./package.json" with {type: "json"}
 
+const SSH_AUTHORIZED_KEYS = process.env.SSH_AUTHORIZED_KEYS
+
 const initializeCommand = `
 docker run --rm --user "$(id -u):$(id -g)" -v "\${localWorkspaceFolder}:/w" -w /w \
     -e HOME="/tmp" \
+    -e SSH_AUTHORIZED_KEYS \
     node:26-trixie \
     sh -c "SKIP_CLEAN=YES npm install && npx wayuse build"
-`.trim()
-
-// Outside of the home volume, so a key goes away with its container.
-const postCreateCommand = `
-if [ -n "$SSH_AUTHORIZED_KEYS" ]; then \
-    sudo mkdir -p /etc/xdg/wayuse/ssh && \
-    echo "$SSH_AUTHORIZED_KEYS" | sudo tee /etc/xdg/wayuse/ssh/authorized_keys > /dev/null; \
-fi
 `.trim()
 
 export default defineConfig({
@@ -60,6 +55,7 @@ export default defineConfig({
                 BrowserAddPersonEnabled: false,
             },
         },
+        desktop: {},
         opencode: {},
         redir: {
             ports: {
@@ -117,10 +113,10 @@ export default defineConfig({
         },
         ssh: {
             inheritContext: true,
+            authorizedKeys: SSH_AUTHORIZED_KEYS ? [SSH_AUTHORIZED_KEYS] : undefined,
         },
     },
     devcontainer: {
         initializeCommand,
-        postCreateCommand,
     },
 })
