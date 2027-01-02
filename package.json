@@ -1,5 +1,5 @@
 {
-  "name": "devcontainer-wayuse",
+  "name": "wayuse-devcontainer",
   "description": "",
   "devDependencies": {
     "@types/node": "^26.6.12",

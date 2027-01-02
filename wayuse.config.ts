@@ -38,8 +38,8 @@ export default defineConfig({
             // "127.0.0.1:9222:19222",
         ],
         hostname: pkg.name,
-        homeVolume: "devcontainer_wayuse_home_wayuse",
-        workspaceFolder: "/workspaces/wayuse",
+        homeVolume: "wayuse_devcontainer_home_wayuse",
+        workspaceFolder: "/workspaces/wayuse-devcontainer",
     },
     node: {
         version: "none",

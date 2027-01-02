@@ -8,17 +8,17 @@
   "runArgs": [
     "--shm-size=400m",
     "--add-host=host.docker.internal:host-gateway",
-    "--hostname=devcontainer-wayuse",
+    "--hostname=wayuse-devcontainer",
     "-e", "WAYUSE_JWT_PUBLIC_KEY",
     "-e", "WAYUSE_SCREEN_OUTPUTS"
   ],
   "appPort": [
     "127.0.0.1:9580:9580"
   ],
-  "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/workspaces/wayuse",
-  "workspaceFolder": "/workspaces/wayuse",
+  "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/workspaces/wayuse-devcontainer",
+  "workspaceFolder": "/workspaces/wayuse-devcontainer",
   "mounts": [
-    "source=devcontainer_wayuse_home_wayuse,target=/home/wayuse,type=volume"
+    "source=wayuse_devcontainer_home_wayuse,target=/home/wayuse,type=volume"
   ],
   "initializeCommand": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"${localWorkspaceFolder}:/w\" -w /w     -e HOME=\"/tmp\"     -e SSH_AUTHORIZED_KEYS     node:26-trixie     sh -c \"SKIP_CLEAN=YES npm install && npx wayuse build\""
 }
