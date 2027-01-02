@@ -21,5 +21,5 @@
     "source=devcontainer_wayuse_home_wayuse,target=/home/wayuse,type=volume"
   ],
   "initializeCommand": "docker run --rm --user \"$(id -u):$(id -g)\" -v \"${localWorkspaceFolder}:/w\" -w /w     -e HOME=\"/tmp\"     node:26-trixie     sh -c \"SKIP_CLEAN=YES npm install && npx wayuse build\"",
-  "postCreateCommand": "if [ -n \"$SSH_AUTHORIZED_KEYS\" ]; then     mkdir -p ~/.ssh && chmod 700 ~/.ssh &&     echo \"$SSH_AUTHORIZED_KEYS\" > ~/.ssh/authorized_keys &&     chmod 644 ~/.ssh/authorized_keys; fi"
+  "postCreateCommand": "if [ -n \"$SSH_AUTHORIZED_KEYS\" ]; then     sudo mkdir -p /etc/xdg/wayuse/ssh &&     echo \"$SSH_AUTHORIZED_KEYS\" | sudo tee /etc/xdg/wayuse/ssh/authorized_keys > /dev/null; fi"
 }

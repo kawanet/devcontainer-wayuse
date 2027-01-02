@@ -8,11 +8,11 @@ docker run --rm --user "$(id -u):$(id -g)" -v "\${localWorkspaceFolder}:/w" -w /
     sh -c "SKIP_CLEAN=YES npm install && npx wayuse build"
 `.trim()
 
+// Outside of the home volume, so a key goes away with its container.
 const postCreateCommand = `
 if [ -n "$SSH_AUTHORIZED_KEYS" ]; then \
-    mkdir -p ~/.ssh && chmod 700 ~/.ssh && \
-    echo "$SSH_AUTHORIZED_KEYS" > ~/.ssh/authorized_keys && \
-    chmod 644 ~/.ssh/authorized_keys; \
+    sudo mkdir -p /etc/xdg/wayuse/ssh && \
+    echo "$SSH_AUTHORIZED_KEYS" | sudo tee /etc/xdg/wayuse/ssh/authorized_keys > /dev/null; \
 fi
 `.trim()
 
