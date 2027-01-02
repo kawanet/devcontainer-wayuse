@@ -9,10 +9,11 @@ docker run --rm --user "$(id -u):$(id -g)" -v "\${localWorkspaceFolder}:/w" -w /
 `.trim()
 
 const postCreateCommand = `
+if [ -n "$SSH_AUTHORIZED_KEYS" ]; then \
     mkdir -p ~/.ssh && chmod 700 ~/.ssh && \
-    [ -n "$SSH_AUTHORIZED_KEYS" ] && \
     echo "$SSH_AUTHORIZED_KEYS" > ~/.ssh/authorized_keys && \
-    chmod 644 ~/.ssh/authorized_keys
+    chmod 644 ~/.ssh/authorized_keys; \
+fi
 `.trim()
 
 export default defineConfig({
@@ -28,6 +29,8 @@ export default defineConfig({
         from: "node:26-trixie",
         env: {
             EDITOR: "vim",
+            WAYUSE_JWT_PUBLIC_KEY: true,
+            WAYUSE_SCREEN_OUTPUTS: true,
         },
         ports: [
             // wayuse
@@ -119,8 +122,5 @@ export default defineConfig({
     devcontainer: {
         initializeCommand,
         postCreateCommand,
-        containerEnv: {
-            WAYUSE_JWT_PUBLIC_KEY: "${localEnv:WAYUSE_JWT_PUBLIC_KEY}",
-        },
     },
 })
