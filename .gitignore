@@ -10,7 +10,6 @@
 .codex
 .copilot
 .cursor
-.devcontainer/devcontainer.json
 .devcontainer/Dockerfile
 .devcontainer/rootfs
 .env
